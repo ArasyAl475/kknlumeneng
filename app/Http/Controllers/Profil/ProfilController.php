@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Profil;
 
 use App\Http\Controllers\Controller;
+use App\Models\Profil\Layanan;
 use App\Models\Profil\Lembaga;
 use App\Models\Profil\Perangkat;
 use App\Models\Profil\Potensi;
@@ -18,11 +19,16 @@ class ProfilController extends Controller
      */
     public function index(): View
     {
+        // Kontak tambahan dari menu admin Layanan desa, dipisah per jenis karena tampil di bawah telepon atau surel kantor.
+        $layanan = Layanan::query()->urut()->get()->groupBy('jenis');
+
         return view('profil.index', [
             'profil' => ProfilDesa::muat(),
             // Satu kueri untuk semua perangkat, lalu dikelompokkan sesuai tingkat bagan.
             'perangkat' => Perangkat::query()->urut()->get()->groupBy('kelompok'),
             'lembaga' => Lembaga::query()->urut()->get(),
+            'layananTelepon' => $layanan->get(Layanan::TELEPON, collect()),
+            'layananSurel' => $layanan->get(Layanan::SUREL, collect()),
             'potensi' => Potensi::query()->with('fotos')->urut()->get(),
         ]);
     }

@@ -12,6 +12,7 @@
         ['admin.profil.kontak.*', 'admin.profil.kontak.edit', 'Kontak kantor desa', 'kontak'],
         ['admin.profil.perangkat.*', 'admin.profil.perangkat.index', 'Perangkat desa', 'profil'],
         ['admin.profil.lembaga.*', 'admin.profil.lembaga.index', 'Lembaga desa', 'lembaga'],
+        ['admin.profil.layanan.*', 'admin.profil.layanan.index', 'Layanan desa', 'kontak'],
     ],
 ])
 

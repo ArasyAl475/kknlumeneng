@@ -7,7 +7,10 @@
     $batas = $profil->batas();
     $misi = $profil->misi();
     $adaBatas = $profil->ada('batas_utara', 'batas_selatan', 'batas_timur', 'batas_barat');
-    $adaKontak = $profil->ada('alamat_kantor', 'telepon', 'email', 'jam_pelayanan') || $profil->tautanPeta();
+    $layananTelepon = $layananTelepon ?? collect();
+    $layananSurel = $layananSurel ?? collect();
+    $adaKontak = $profil->ada('alamat_kantor', 'telepon', 'email', 'jam_pelayanan') || $profil->tautanPeta()
+        || $layananTelepon->isNotEmpty() || $layananSurel->isNotEmpty();
     $adaSambutan = $profil->ada('sambutan', 'nama_kepala_desa');
     $kosongSemua = ! $adaSambutan && ! $statistik && ! $profil->ada('sejarah') && ! $adaBatas && ! $adaKontak;
 
@@ -273,6 +276,7 @@
                             </a>
                         </li>
                     @endif
+                    @include('profil.partials.layanan', ['daftar' => $layananTelepon, 'ikon' => 'telepon'])
                     @if ($profil->ada('email'))
                         <li>
                             <a href="mailto:{{ $profil->nilai('email') }}" class="flex min-h-14 items-center gap-3 rounded-xl bg-white/10 px-4 py-2 font-bold break-all transition-colors duration-200 hover:bg-white/20 focus-visible:outline-white">
@@ -281,6 +285,7 @@
                             </a>
                         </li>
                     @endif
+                    @include('profil.partials.layanan', ['daftar' => $layananSurel, 'ikon' => 'surel'])
                     @if ($profil->ada('jam_pelayanan'))
                         <li class="flex items-start gap-3 rounded-xl bg-white/10 px-4 py-3">
                             <x-ikon nama="jam" class="mt-0.5 size-5 shrink-0" />

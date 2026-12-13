@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\Profil\BeritaController;
 use App\Http\Controllers\Admin\Profil\GaleriController;
 use App\Http\Controllers\Admin\Profil\GambarIsiController;
+use App\Http\Controllers\Admin\Profil\LayananController;
 use App\Http\Controllers\Admin\Profil\LembagaController;
 use App\Http\Controllers\Admin\Profil\PengaturanController;
 use App\Http\Controllers\Admin\Profil\PerangkatController;
@@ -20,6 +21,7 @@ Route::prefix('profil')->name('profil.')->group(function () {
 
     Route::resource('perangkat', PerangkatController::class)->except('show')->parameters(['perangkat' => 'perangkat']);
     Route::resource('lembaga', LembagaController::class)->except('show')->parameters(['lembaga' => 'lembaga']);
+    Route::resource('layanan', LayananController::class)->except('show')->parameters(['layanan' => 'layanan']);
     Route::resource('potensi', PotensiController::class)->except('show')->parameters(['potensi' => 'potensi']);
 
     Route::resource('berita', BeritaController::class)->except('show')->parameters(['berita' => 'berita']);
