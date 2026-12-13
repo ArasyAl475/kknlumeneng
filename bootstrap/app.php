@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CatatKunjungan;
 use App\Http\Middleware\PastikanAdmin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -25,6 +26,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias(['admin' => PastikanAdmin::class]);
+
+        // Hitungan pengunjung di footer. Berjalan setelah halaman terkirim, jadi tidak memperlambat situs.
+        $middleware->web(append: [CatatKunjungan::class]);
         $middleware->redirectUsersTo(fn () => route('admin.beranda'));
 
         // Cloudflare Tunnel meneruskan pengunjung dari laptop sendiri (127.0.0.1). Hanya alamat itu

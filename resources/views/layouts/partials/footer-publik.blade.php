@@ -3,6 +3,8 @@
     $menuKaki = \App\Support\Modul::tersedia();
     // Footer tidak boleh membuat halaman gagal tampil hanya karena data profil belum bisa dibaca.
     $profilKaki = rescue(fn () => \App\Services\Profil\ProfilDesa::muat(), null, false);
+    // Sama seperti profil: hitungan pengunjung tidak boleh membuat halaman gagal tampil.
+    $kunjungan = rescue(fn () => \App\Services\Landing\StatistikKunjungan::ringkasan(), null, false);
 @endphp
 <footer class="pola-kontur mt-auto bg-navy text-white">
     {{-- Kelas di footer sengaja memakai yang sudah ada di public/build server, agar cukup git pull. --}}
@@ -59,8 +61,17 @@
     </div>
 
     <div class="border-t border-white/10 bg-navy-tua/60">
-        <div class="mx-auto max-w-6xl px-4 py-4 text-sm text-white/65">
+        <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-4 text-sm text-white/65">
             <p>&copy; {{ now()->year }} Desa Lumeneng · Program KKN / Aksara Peduli Universitas Ivet</p>
+            @if ($kunjungan)
+                {{-- Pengunjung unik, bukan jumlah halaman dibuka. Satu orang dihitung sekali per periode. --}}
+                <p data-pengunjung>
+                    <span class="font-bold text-white/85">Pengunjung:</span>
+                    hari ini <strong class="text-white">{{ number_format($kunjungan['hari'], 0, ',', '.') }}</strong> ·
+                    7 hari <strong class="text-white">{{ number_format($kunjungan['minggu'], 0, ',', '.') }}</strong> ·
+                    30 hari <strong class="text-white">{{ number_format($kunjungan['bulan'], 0, ',', '.') }}</strong>
+                </p>
+            @endif
         </div>
     </div>
 </footer>
